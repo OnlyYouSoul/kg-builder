@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=80", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yuxi-kg-builder"
+version = "0.1.0"
+description = "Standalone extraction of Yuxi knowledge graph construction"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.12.0",
+    "json-repair>=0.54.0",
+    "neo4j>=5.28.1",
+    "openai>=1.109",
+    "openpyxl>=3.1.0",
+    "pypdf>=5.0.0",
+    "python-docx>=1.1.0",
+    "python-dotenv>=1.1.0",
+    "typer>=0.16.0",
+    "xlrd>=2.0.1",
+]
+
+[project.optional-dependencies]
+milvus = ["pymilvus>=2.5.8"]
+rank = ["igraph>=0.11.8"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.scripts]
+yuxi-kg = "yuxi_kg.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["yuxi_kg*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
